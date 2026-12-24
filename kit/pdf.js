@@ -24,7 +24,7 @@
   }
   function wrap(s, size, bold, max) {
     const out = [];
-    for (const para of clean(s).split('\n')) {
+    for (const para of clean(s).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').split('\n')) {
       let line = '';
       for (let word of para.split(' ')) {
         while (width(word, size, bold) > max && word.length > 1) {
