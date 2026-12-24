@@ -6,6 +6,7 @@ const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), M 
 const MOIS = 'Vérifié le 24 décembre 2026';
 export const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const nb = s => s.replace(/(<(script|style|svg|textarea)[\s\S]*?<\/\2>)|(<[^>]+>)|([^<]+)/g, (m, a, _b, c, t) => t ? t.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (€|mois|ans|jours|heures|salariés|%)/g, '$1\u00a0$2').replace(/\b(article|articles|L\.|D\.|R\.) (?=[\dLDR])/g, '$1\u00a0') : m);
+const titres = s => s.replace(/(<h[12][^>]*data-split[^>]*>)([\s\S]*?)(<\/h[12]>)/g, (m, a, b, c) => a + b.replace(/([^\s<>\u00a0]+)\u00a0([:;?!»€])/g, '<span class="nw">$1\u00a0$2</span>') + c);
 const menu = [['exemple.html', 'Exemple'], ['outils.html', 'Outils gratuits'], ['guides.html', 'Guides'], ['tarif.html', 'Tarif'], ['aide.html', 'Aide']];
 const page = p => `<!doctype html>
 <html lang="fr">
@@ -42,7 +43,7 @@ ${p.sansBouton ? '' : '<a class="k-btn rose" href="creer.html">Ouvrir<span class
 </div>
 </header>
 <main id="contenu">
-${nb(p.main)}
+${titres(nb(p.main))}
 </main>
 <footer class="pied">
 <div class="pied-in">

@@ -37,6 +37,13 @@
     addEventListener('scroll', () => { if (!tic) tic = requestAnimationFrame(calc); }, { passive: true }); addEventListener('resize', calc); calc();
   });
 
+  /* contournement du kit : un élément entièrement masqué par clip-path n'est jamais « vu » par IntersectionObserver ; on observe son parent */
+  $$('[data-reveal=clip]').forEach(e => { if (calm || !('IntersectionObserver' in window)) { e.classList.add('in'); return; } const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting && e.getBoundingClientRect().top < innerHeight * .85) { e.classList.add('in'); io.disconnect(); } }), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8] }); io.observe(e.parentElement); });
+
   /* accordéons animés */
   if (!calm) $$('details').forEach(d => { const s = $('summary', d), c = s.nextElementSibling; s.addEventListener('click', e => { if (d._a) { e.preventDefault(); return; } if (d.open) { e.preventDefault(); d._a = c.animate([{ opacity: 1, clipPath: 'inset(0 0 0 0)' }, { opacity: 0, clipPath: 'inset(0 0 100% 0)' }], { duration: 170, easing: 'ease-in' }); d._a.onfinish = () => { d.open = false; d._a = 0; }; } else requestAnimationFrame(() => c.animate([{ opacity: 0, clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-8px)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' })); }); });
+
+  /* typographie française dans les textes ajoutés par les scripts : pas de « ? » seul en début de ligne */
+  const nb = t => t.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0'), traiter = n => { if (n.nodeType === 3) { if (/ [:;?!»%€]|« /.test(n.data)) n.data = nb(n.data); return; } if (n.nodeType !== 1 || /^(svg|SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)) return; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, x => x.parentElement.closest('svg,textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT); let x; while (x = w.nextNode()) if (/ [:;?!»%€]|« /.test(x.data)) x.data = nb(x.data); };
+  const main = $('main'); if (main) { traiter(main); new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(traiter))).observe(document.body, { childList: true, subtree: true }); }
 })();

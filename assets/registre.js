@@ -211,7 +211,7 @@
     return out.sort((a, b) => a.date.localeCompare(b.date));
   };
   R.dans = n => n < -1 ? `il y a ${dur(-n)}` : n === -1 ? 'hier' : n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : `dans ${dur(n)}`;
-  const dur = n => n < 45 ? `${n} jours` : n < 730 ? `${Math.round(n / 30.44)} mois` : `${Math.round(n / 365.25)} ans`;
+  const dur = n => { if (n < 45) return `${n} jours`; const m = Math.round(n / 30.44), a = Math.floor(m / 12), r = m % 12; return a ? `${a} an${a > 1 ? 's' : ''}${r ? ` et ${r} mois` : ''}` : `${m} mois`; };
 
   /* ---------- nationalités ---------- */
   R.EEE = ['Française', 'Allemande', 'Autrichienne', 'Belge', 'Bulgare', 'Chypriote', 'Croate', 'Danoise', 'Espagnole', 'Estonienne', 'Finlandaise', 'Grecque', 'Hongroise', 'Irlandaise', 'Italienne', 'Lettone', 'Lituanienne', 'Luxembourgeoise', 'Maltaise', 'Néerlandaise', 'Polonaise', 'Portugaise', 'Roumaine', 'Slovaque', 'Slovène', 'Suédoise', 'Tchèque', 'Islandaise', 'Liechtensteinoise', 'Norvégienne', 'Suisse'];
