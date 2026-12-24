@@ -40,9 +40,6 @@
   /* contournement du kit : un double clic ouvrait une fenêtre puis la refermait aussitôt (second clic sur le fond) */
   document.addEventListener('click', e => { if (e.detail > 1 && e.target.tagName === 'DIALOG') e.stopPropagation(); }, true);
 
-  /* contournement du kit : un élément entièrement masqué par clip-path n'est jamais « vu » par IntersectionObserver ; on observe son parent */
-  $$('[data-reveal=clip]').forEach(e => { if (calm || !('IntersectionObserver' in window)) { e.classList.add('in'); return; } const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting && e.getBoundingClientRect().top < innerHeight * .85) { e.classList.add('in'); io.disconnect(); } }), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8] }); io.observe(e.parentElement); });
-
   /* accordéons animés */
   if (!calm) $$('details').forEach(d => { const s = $('summary', d), c = s.nextElementSibling; s.addEventListener('click', e => { if (d._a) { e.preventDefault(); return; } if (d.open) { e.preventDefault(); d._a = c.animate([{ opacity: 1, clipPath: 'inset(0 0 0 0)' }, { opacity: 0, clipPath: 'inset(0 0 100% 0)' }], { duration: 170, easing: 'ease-in' }); d._a.onfinish = () => { d.open = false; d._a = 0; }; } else requestAnimationFrame(() => c.animate([{ opacity: 0, clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-8px)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' })); }); });
 
