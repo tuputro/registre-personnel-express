@@ -1,4 +1,8 @@
 // tools/accueil.mjs — page d'accueil
+import { createRequire } from 'node:module';
+/* le registre du héros, dessiné d'avance pour les navigateurs sans JavaScript */
+const req = createRequire(import.meta.url); req('../kit/pdf.js'); req('../assets/registre.js'); req('../assets/doc.js');
+const fixe = (() => { const { R, RDoc } = globalThis, reg = R.nouveau({ nom: 'Domaine des Tilleuls (fictif)' }); [['cdi', 'Traoré', 'Awa', 'Cheffe de cuisine', '2022-03-01'], ['cdi', 'Lemoine', 'Paul', 'Serveur', '2024-04-11', { partiel: true }], ['apprenti', 'Garnier', 'Lola', 'Menuisière', '2025-09-01'], ['interim', 'Haddad', 'Karim', 'Maçon', '2026-06-15'], ['cdd', 'Silva', 'Mia', 'Vendangeuse', '2026-09-07'], ['stage', 'Roussel', 'Tom', '', '2026-11-16', { lieu: 'Bureau d’accueil' }]].forEach(([nature, nom, prenoms, emploi, entree, x]) => R.ajouter(reg, Object.assign({ nature, nom, prenoms, emploi, entree }, x))); return `<noscript>${RDoc.hero(reg).svg(0)}</noscript>`; })();
 import { equipe, tampon, appareil, controle, etagere, calendrier, oMentions, oVierge, oGarde, oEssai } from './illus.mjs';
 const CT = 'https://code.travail.gouv.fr/code-du-travail/', art = (n, t) => `<a href="${CT}${n}" rel="noopener">${t}</a>`;
 const base = ['Nom et prénoms', 'Nationalité', 'Date de naissance', 'Sexe', 'Emploi', 'Qualification', 'Date d’entrée', 'Date de sortie, le moment venu'];
@@ -38,7 +42,7 @@ export default [{
 </div>
 <div class="scene" id="scene">
 <div class="equipe">${gens.map(([k, t], i) => `<button type="button" style="--i:${i}" data-qui="${i}" data-texte="${t}" aria-pressed="false" aria-label="${t}">${equipe[k]}</button>`).join('')}</div>
-<div class="livre" aria-hidden="true"><div class="livre-in"><div class="plat"></div><div class="page d"></div><div class="volet"><div class="page g"></div><div class="couv"><span>Registre<br>unique du<br>personnel</span></div></div><div class="tampon-vol">${tampon}</div></div></div>
+<div class="livre" aria-hidden="true"><div class="livre-in"><div class="plat"></div><div class="page d">${fixe}</div><div class="volet"><div class="page g">${fixe}</div><div class="couv"><span>Registre<br>unique du<br>personnel</span></div></div><div class="tampon-vol">${tampon}</div></div></div>
 <p class="legende" id="legende" aria-live="polite">Six arrivées, six lignes différentes. Touchez une personne pour voir ce qu’il faut écrire.</p>
 </div>
 </div>
@@ -80,7 +84,7 @@ export default [{
 <ul class="alertes">
 <li><b>Fin de CDD</b><span>Un contrat qui continue après son terme devient un CDI (${art('l1243-11', 'L. 1243-11')}).</span></li>
 <li><b>Période d’essai</b><span>La date limite pour prévenir le salarié, délai compris (${art('l1221-25', 'L. 1221-25')}).</span></li>
-<li><b>Visite médicale</b><span>Trois mois après la prise de poste en général, deux pour un apprenti, avant le premier jour pour un mineur (${art('r4624-10', 'R. 4624-10')}).</span></li>
+<li><b>Visite médicale</b><span>Dans les trois mois qui suivent la prise de poste en général (${art('r4624-10', 'R. 4624-10')}), deux mois pour un apprenti (${art('r6222-36', 'R. 6222-36')}), avant l’affectation pour un mineur (${art('r4624-18', 'R. 4624-18')}).</span></li>
 <li><b>Titre de travail</b><span>Une alerte quatre mois avant la fin de validité, pour laisser au salarié le temps de renouveler.</span></li>
 </ul></div>
 </div>
