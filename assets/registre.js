@@ -100,7 +100,7 @@
     const prev = reg.journal.length ? reg.journal[reg.journal.length - 1].h : '0', e = { n: reg.journal.length + 1, ts: R.maintenant(), act, lid: l ? l.id : '', num: l ? R.numero(l) : '', detail: Object.assign({ sel: uid() }, detail) };
     e.d = R.sha(canon(e.detail)); e.e = l ? empreinteLigne(l) : ''; e.h = R.sha([prev, e.n, e.ts, e.act, e.lid, e.num, e.d, e.e].join('|')); reg.journal.push(e); return e;
   };
-  const propre = d => { const o = {}; for (const k in R.CHAMPS) { if (d[k] === undefined) continue; const c = R.CHAMPS[k]; let v = d[k]; if (c.t === 'bool') v = !!v; else if (c.t === 'date') v = R.estDate(v) ? v : ''; else v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, c.max || 120); o[k] = v; } return o; };
+  const propre = d => { const o = {}; for (const k in R.CHAMPS) { if (d[k] === undefined) continue; const c = R.CHAMPS[k]; let v = d[k]; if (c.t === 'bool') v = !!v; else if (c.t === 'date') v = R.estDate(v) ? v : ''; else if (k === 'nationalite') v = R.nationalite(v).slice(0, 60); else v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, c.max || 120); o[k] = v; } return o; };
   const suiviPropre = s => { const o = {}; for (const k in R.SUIVI) { const v = (s || {})[k]; if (v) o[k] = /^(cat|suivi)$/.test(k) ? String(v).slice(0, 20) : R.estDate(v) ? v : ''; } return o; };
   /* efface les champs qui n'ont pas de sens pour ce type de personne */
   R.nettoyer = l => {
@@ -198,11 +198,13 @@
       if (l.annule || l.retire) return; const s = l.s || {}, parti = l.sortie && l.sortie < j;
       if (l.partie === 'T' || l.partie === 'V') { if (l.sortie && !parti) add(l, 'contrat', l.sortie, l.partie === 'T' ? 'Fin du stage' : 'Fin de la mission', 'La date est déjà inscrite au registre.', ''); }
       else if (l.partie === 'D') { if (l.sortie && !parti) add(l, 'contrat', l.sortie, 'Fin du détachement', 'Demandez une nouvelle déclaration si la mission continue.', 'L. 1262-2-1'); }
-      else if (!l.sortie) {
-        if (s.finPrevue && l.nature !== 'cdi') add(l, 'contrat', s.finPrevue, { interim: 'Fin de la mission d’intérim', apprenti: 'Fin du contrat d’apprentissage', pro: 'Fin du contrat de professionnalisation' }[l.nature] || (l.nature === 'groupement' ? 'Fin de la mise à disposition' : 'Fin du CDD'), l.nature === 'cdd' ? 'Notez la date de sortie. Si le travail continue après le terme, le contrat devient un CDI.' : 'Notez la date de sortie ou la prolongation.', l.nature === 'cdd' ? 'L. 1243-11' : '');
-        if (s.essaiFin && s.essaiFin >= R.jours(j, -7)) { const p = R.prevenance(l.entree || s.essaiFin, s.essaiFin); add(l, 'essai', s.essaiFin, 'Fin de la période d’essai', p ? `Si vous ne confirmez pas l’embauche, prévenez au plus tard le ${R.fr(p.jour)} (délai de ${p.delai}).` : 'Décidez avant cette date.', p ? 'L. 1221-25' : ''); }
-        if (l.titreOn && s.titreFin) add(l, 'titre', s.titreFin, 'Fin de validité du titre', 'Le salarié dépose en général sa demande de renouvellement entre 4 et 2 mois avant cette date. Demandez-lui le justificatif puis notez le nouveau titre.', 'D. 1221-24', { fen: 122 });
-        const v = R.visite(l); if (v && !(s.finPrevue && s.finPrevue < v.date) && !(v.avant && l.entree < R.mois(j, -12) && !s.suivi)) add(l, 'visite', v.date, s.visite ? 'Prochaine visite médicale' : 'Visite médicale d’embauche', v.txt, v.art);
+      else if (!parti) {
+        const avant = d => !l.sortie || d <= l.sortie;
+        if (l.sortie) add(l, 'contrat', l.sortie, 'Départ prévu', 'La date de sortie est déjà inscrite au registre.', '');
+        else if (s.finPrevue && l.nature !== 'cdi') add(l, 'contrat', s.finPrevue, { interim: 'Fin de la mission d’intérim', apprenti: 'Fin du contrat d’apprentissage', pro: 'Fin du contrat de professionnalisation' }[l.nature] || (l.nature === 'groupement' ? 'Fin de la mise à disposition' : 'Fin du CDD'), l.nature === 'cdd' ? 'Notez la date de sortie. Si le travail continue après le terme, le contrat devient un CDI.' : 'Notez la date de sortie ou la prolongation.', l.nature === 'cdd' ? 'L. 1243-11' : '');
+        if (s.essaiFin && s.essaiFin >= R.jours(j, -7) && avant(s.essaiFin)) { const p = R.prevenance(l.entree || s.essaiFin, s.essaiFin); add(l, 'essai', s.essaiFin, 'Fin de la période d’essai', p ? `Si vous ne confirmez pas l’embauche, prévenez au plus tard le ${R.fr(p.jour)} (délai de ${p.delai}).` : 'Décidez avant cette date.', p ? 'L. 1221-25' : ''); }
+        if (l.titreOn && s.titreFin && avant(s.titreFin)) add(l, 'titre', s.titreFin, 'Fin de validité du titre', 'Le salarié dépose en général sa demande de renouvellement entre 4 et 2 mois avant cette date. Demandez-lui le justificatif puis notez le nouveau titre.', 'D. 1221-24', { fen: 122 });
+        const v = R.visite(l); if (v && avant(v.date) && !(s.finPrevue && s.finPrevue < v.date) && !(v.avant && l.entree < R.mois(j, -12) && !s.suivi)) add(l, 'visite', v.date, s.visite ? 'Prochaine visite médicale' : 'Visite médicale d’embauche', v.txt, v.art);
       }
       const f = R.finConservation(l); if (f && l.sortie < j) add(l, 'garde', f, 'Fin des 5 ans de conservation', 'Après cette date, vous pouvez retirer les données personnelles de la ligne.', 'R. 1221-26', { info: 1 });
     });
@@ -217,7 +219,7 @@
   const norme = R.norme = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const PAYS = { france: 'Française', allemagne: 'Allemande', espagne: 'Espagnole', italie: 'Italienne', portugal: 'Portugaise', belgique: 'Belge', suisse: 'Suisse', maroc: 'Marocaine', algerie: 'Algérienne', tunisie: 'Tunisienne', senegal: 'Sénégalaise', mali: 'Malienne', roumanie: 'Roumaine', pologne: 'Polonaise', turquie: 'Turque', fr: 'Française', fra: 'Française' };
   const masc = x => norme(x).replace(/ienne$/, 'ien').replace(/enne$/, 'en').replace(/onne$/, 'on').replace(/ane$/, 'an').replace(/ine$/, 'in').replace(/que$/, 'c').replace(/(ais|ois|and|ol|ain|an|ard)e$/, '$1');
-  R.nationalite = s => { const n = norme(s); if (!n) return ''; if (PAYS[n]) return PAYS[n]; return R.NATIONALITES.find(x => norme(x) === n) || R.NATIONALITES.find(x => masc(x) === n || masc(x) + 's' === n || norme(x) + 's' === n) || { grec: 'Grecque', turc: 'Turque', letton: 'Lettone', chinois: 'Chinoise', allemand: 'Allemande' }[n] || String(s).trim(); };
+  R.nationalite = s => { s = s || ''; const n = norme(s); if (!n) return ''; if (PAYS[n]) return PAYS[n]; return R.NATIONALITES.find(x => norme(x) === n) || R.NATIONALITES.find(x => masc(x) === n || masc(x) + 's' === n || norme(x) + 's' === n) || { grec: 'Grecque', turc: 'Turque', letton: 'Lettone', chinois: 'Chinoise', allemand: 'Allemande' }[n] || String(s).trim(); };
   R.besoinTitre = s => { const n = R.nationalite(s); return n ? !R.EEE.includes(n) : false; };
 
   /* ---------- métiers : emplois proposés, catégories usuelles, types de contrats fréquents ---------- */

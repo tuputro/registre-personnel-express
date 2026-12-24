@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon registre du personnel : saisie, aperçu et PDF</title>
+<meta name="description" content="Ouvrez votre registre unique du personnel, ajoutez chaque embauche avec les bonnes mentions et voyez le document en direct. Vos données restent sur votre appareil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a0f24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Registre du Personnel Express">
+<meta property="og:title" content="Mon registre du personnel : saisie, aperçu et PDF">
+<meta property="og:description" content="Ouvrez votre registre unique du personnel, ajoutez chaque embauche avec les bonnes mentions et voyez le document en direct. Vos données restent sur votre appareil.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hepta-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="atelier-page">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="tete" data-header>
+<div class="tete-in">
+<a class="marque" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 5h26v30H5z" fill="#ffffff"/><path d="M5 5h7v30H5z" fill="#eec3cb"/><path d="M31 9h4v7h-4zM31 18h4v7h-4z" fill="#eec3cb"/><path d="M16 13h11M16 19h11M16 25h6" stroke="#5a0f24" stroke-width="2.4" stroke-linecap="round"/></svg><span>Registre du Personnel Express</span></a>
+<nav class="nav" id="nav" data-nav aria-label="Menu principal"><a href="exemple.html">Exemple</a><a href="outils.html">Outils gratuits</a><a href="guides.html">Guides</a><a href="tarif.html">Tarif</a><a href="aide.html">Aide</a></nav>
+
+<button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i></button>
+</div>
+</header>
+<main id="contenu">
+<h1>Mon registre du personnel</h1>
+<div class="atelier-cadre">
+<div id="atelier"><div class="feuille"><noscript><p>Cette page a besoin de JavaScript : le registre se calcule et s’enregistre dans votre navigateur, sans rien envoyer.</p></noscript><p>Le registre s’ouvre. Si rien n’apparaît, rechargez la page ou essayez un navigateur à jour. En attendant, vous pouvez <a href="exemple.html">feuilleter un exemple complet</a> ou télécharger <a href="modele-vierge.html">un modèle vierge à remplir à la main</a>.</p><p>Il vous faudra le nom de votre établissement, puis pour chaque personne : nom, prénoms, sexe, date de naissance, nationalité, emploi, qualification et dates d’entrée et de sortie.</p></div></div>
+<aside id="cote" aria-label="Aperçu du document" hidden><h2>Le document, en direct</h2><div id="cote-doc"></div><p class="src">Le filigrane disparaît sur le PDF acheté.</p></aside>
+</div>
+</main>
+<footer class="pied">
+<div class="pied-in">
+<div class="moi"><h2>Registre du Personnel Express</h2><p>Service privé d’aide à la tenue du registre. Il ne dépend ni de l’État, ni de l’inspection du travail. Vous restez responsable de votre registre : vous le relisez, vous le signez.</p></div>
+<div><h2>Le service</h2><ul><li><a href="creer.html">Ouvrir mon registre</a></li><li><a href="exemple.html">Voir un exemple</a></li><li><a href="tarif.html">Tarif</a></li><li><a href="retrouver.html">Retrouver mon registre</a></li></ul></div>
+<div><h2>Gratuit</h2><ul><li><a href="test.html">Mon registre est-il complet ?</a></li><li><a href="modele-vierge.html">Modèle vierge en PDF</a></li><li><a href="conservation.html">Durée de conservation</a></li><li><a href="periode-essai.html">Fin de période d’essai</a></li><li><a href="guides.html">Tous les guides</a></li></ul></div>
+<div><h2>Informations</h2><ul><li><a href="aide.html">Aide</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">Conditions de vente</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+<p class="bas">Vérifié le 24 décembre 2026 : textes du code du travail lus sur code.travail.gouv.fr. Aucun conseil juridique individuel.</p>
+</div>
+</footer>
+<script src="config.js"></script>
+<script src="kit/pdf.js"></script>
+<script src="kit/kit.js"></script>
+<script src="assets/registre.js"></script>
+<script src="assets/exemples.js"></script>
+<script src="assets/doc.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

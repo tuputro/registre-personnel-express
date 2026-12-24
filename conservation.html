@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conservation du registre du personnel : calculateur</title>
+<meta name="description" content="Entrez la date de départ d’un salarié : obtenez la date de fin de conservation de ses mentions au registre du personnel, de ses bulletins de paie et horaires.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a0f24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Registre du Personnel Express">
+<meta property="og:title" content="Conservation du registre du personnel : calculateur">
+<meta property="og:description" content="Entrez la date de départ d’un salarié : obtenez la date de fin de conservation de ses mentions au registre du personnel, de ses bulletins de paie et horaires.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hepta-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de conservation du registre du personnel","description":"Date de fin de conservation des mentions du registre du personnel","applicationCategory":"BusinessApplication","operatingSystem":"Navigateur web","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body class="">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="tete" data-header>
+<div class="tete-in">
+<a class="marque" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M5 5h26v30H5z" fill="#ffffff"/><path d="M5 5h7v30H5z" fill="#eec3cb"/><path d="M31 9h4v7h-4zM31 18h4v7h-4z" fill="#eec3cb"/><path d="M16 13h11M16 19h11M16 25h6" stroke="#5a0f24" stroke-width="2.4" stroke-linecap="round"/></svg><span>Registre du Personnel Express</span></a>
+<nav class="nav" id="nav" data-nav aria-label="Menu principal"><a href="exemple.html">Exemple</a><a href="outils.html">Outils gratuits</a><a href="guides.html">Guides</a><a href="tarif.html">Tarif</a><a href="aide.html">Aide</a></nav>
+<a class="k-btn rose" href="creer.html">Ouvrir<span class="long"> mon registre</span></a>
+<button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i></button>
+</div>
+</header>
+<main id="contenu">
+<div class="large"><div class="page-tete"><nav class="fil" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> / <a href="outils.html">Outils gratuits</a></nav><h1 data-split>Jusqu’à quand garder les données d’un ancien salarié ?</h1><p>Pour le registre du personnel : cinq ans après son départ (<a href="https://code.travail.gouv.fr/code-du-travail/r1221-26" rel="noopener">article R. 1221-26</a>). Entrez la date, nous calculons le reste.</p></div>
+<div class="outil" id="garde"><form class="panneau k-wizard" id="g-form"><div class="champ"><label class="k-label" for="g-date">Dernier jour dans l’établissement</label><input type="date" id="g-date" required><p class="k-err" id="g-err" role="alert"></p></div><fieldset class="qt"><legend>Cette personne était</legend><div class="cases-q"><label class="k-opt" for="g-sal"><input type="radio" name="g-q" id="g-sal" value="S" checked><span class="k-opt-t">Salariée</span><i class="k-tick" aria-hidden="true"></i></label><label class="k-opt" for="g-int"><input type="radio" name="g-q" id="g-int" value="I"><span class="k-opt-t">Intérimaire</span><i class="k-tick" aria-hidden="true"></i></label><label class="k-opt" for="g-sta"><input type="radio" name="g-q" id="g-sta" value="T"><span class="k-opt-t">Stagiaire</span><i class="k-tick" aria-hidden="true"></i></label></div></fieldset><div class="champ esp" id="g-forfait-z"><label class="libre-c" for="g-forfait"><input type="checkbox" id="g-forfait"><span>Elle était en forfait jours</span></label></div></form><div class="resultat"><div class="verdict" id="g-res" aria-live="polite"><h2>Entrez une date de départ</h2><p>Vous verrez la date de fin pour chaque type de document, avec le texte qui la fixe.</p></div></div></div>
+<section class="lecture"><h2>D’où viennent ces durées</h2><div class="texte sans-marge"><p>La durée du registre vient du code du travail. Celle des bulletins de paie est de cinq ans (<a href="https://code.travail.gouv.fr/code-du-travail/l3243-4" rel="noopener">article L. 3243-4</a>), celle du décompte des horaires d’un an et celle des jours de forfait de trois ans (<a href="https://code.travail.gouv.fr/code-du-travail/d3171-16" rel="noopener">article D. 3171-16</a>). Les éléments qui servent à calculer les cotisations se gardent six ans, selon le <a href="https://cnil.fr/fr/referentiel-durees-conservation-donnees-rh" rel="noopener">référentiel de la CNIL</a> publié en 2026. Pour ces documents, le délai court en réalité depuis chaque document : nous calculons la date la plus tardive, celle du dernier mois travaillé.</p><p>Le détail, avec un exemple et le cas d’un ancien salarié qui demande l’effacement, se trouve dans le guide <a href="guide-conservation-5-ans.html">Combien de temps garder le registre du personnel ?</a></p></div></section></div>
+</main>
+<footer class="pied">
+<div class="pied-in">
+<div class="moi"><h2>Registre du Personnel Express</h2><p>Service privé d’aide à la tenue du registre. Il ne dépend ni de l’État, ni de l’inspection du travail. Vous restez responsable de votre registre : vous le relisez, vous le signez.</p></div>
+<div><h2>Le service</h2><ul><li><a href="creer.html">Ouvrir mon registre</a></li><li><a href="exemple.html">Voir un exemple</a></li><li><a href="tarif.html">Tarif</a></li><li><a href="retrouver.html">Retrouver mon registre</a></li></ul></div>
+<div><h2>Gratuit</h2><ul><li><a href="test.html">Mon registre est-il complet ?</a></li><li><a href="modele-vierge.html">Modèle vierge en PDF</a></li><li><a href="conservation.html">Durée de conservation</a></li><li><a href="periode-essai.html">Fin de période d’essai</a></li><li><a href="guides.html">Tous les guides</a></li></ul></div>
+<div><h2>Informations</h2><ul><li><a href="aide.html">Aide</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">Conditions de vente</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+<p class="bas">Vérifié le 24 décembre 2026 : textes du code du travail lus sur code.travail.gouv.fr. Aucun conseil juridique individuel.</p>
+</div>
+</footer>
+<script src="config.js"></script>
+<script src="kit/kit.js"></script>
+<script src="assets/registre.js"></script>
+<script src="assets/outils.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
