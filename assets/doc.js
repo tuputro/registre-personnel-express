@@ -157,10 +157,12 @@
   }
 
   /* petite page du héros : le tableau seul, avec la position des lignes */
-  function docHero(reg) {
-    const d = new Doc({ title: 'Aperçu', landscape: true, margin: { l: 26, r: 26, t: 30, b: 20 }, theme, footer: () => {} }), y = []; d.str('Registre unique du personnel', 26, 32, { size: 19, bold: true, color: C.bord }); d.str(reg.ent.nom, d.p.w - 26, 32, { size: 12, align: 'right', color: C.gris }); d.line(26, 44, d.p.w - 26, 44, { color: C.bord, lw: 1.6 }); d.line(26, 48, d.p.w - 26, 48, { color: C.rose, lw: 1.6 }); d.y = 60;
-    const cols = [{ w: 34, label: 'N°' }, { w: 190, label: 'Nom et prénoms' }, { w: 180, label: 'Emploi' }, { w: 96, label: 'Entrée' }, { w: 96, label: 'Sortie' }, { w: 194, label: 'Mentions' }], S = R.lignes(reg, 'S'); d.table({ cols, rows: [], size: 14, py: 8, after: 0 });
-    S.forEach(l => { const a = d.y; d.table({ cols: cols.map(c => ({ w: c.w })), rows: [[{ text: R.numero(l), bold: true, color: C.bord }, { text: R.nomComplet(l), bold: true }, l.emploi, R.fr(l.entree), R.fr(l.sortie), R.mentions(l).join('\n') || 'CDI']], size: 14, py: 9, minH: 54, grid: true, after: 0 }); y.push([a / d.p.h, d.y / d.p.h]); }); d.lignesY = y; return d;
+  function docHero(reg, petit) {
+    const d = new Doc({ title: 'Aperçu', landscape: true, margin: { l: 24, r: 24, t: 30, b: 20 }, theme, footer: () => {} }), y = [], W = d.p.w, z = petit ? 21 : 15.5; d.str('Registre unique du personnel', 24, 36, { size: petit ? 28 : 21, bold: true, color: C.bord }); d.str(reg.ent.nom, W - 24, 35, { size: 13, align: 'right', color: C.gris }); d.line(24, 49, W - 24, 49, { color: C.bord, lw: 1.8 }); d.line(24, 53.5, W - 24, 53.5, { color: C.rose, lw: 1.8 }); d.y = 64;
+    const cols = petit ? [{ w: 44, label: 'N°' }, { w: 330, label: 'Nom et emploi' }, { w: 420, label: 'Mention obligatoire' }] : [{ w: 46, label: 'N°' }, { w: 170, label: 'Nom et prénoms' }, { w: 181, label: 'Emploi' }, { w: 112, label: 'Entrée' }, { w: 285, label: 'Mention obligatoire' }], haut = petit ? 62 : 56;
+    const tab = (rows, o) => d.table(Object.assign({ cols, rows, size: z, grid: true, after: 0, py: petit ? 11 : 13, minH: haut }, o)); d.table({ cols, rows: [], size: z, py: 8, after: 0 });
+    const lig = l => { const a = d.y, m = l.partie === 'T' ? 'Tuteur : Paul Lemoine' : l.nature === 'interim' ? 'Salarié temporaire + agence' : R.mentions(l).join(', ') || 'Aucune'; d.table({ cols: cols.map(c => ({ w: c.w })), size: z, grid: true, after: 0, py: petit ? 10 : 15, rows: [petit ? [{ text: R.numero(l).replace('ST ', ''), bold: true, color: C.bord }, { text: `${R.nomComplet(l)}`, bold: true }, m] : [{ text: R.numero(l).replace('ST ', ''), bold: true, color: C.bord }, { text: R.nomComplet(l), bold: true }, l.emploi || l.lieu, R.fr(l.entree), m]] }); y.push([(a + .5) / d.p.h, d.y / d.p.h]); };
+    R.lignes(reg, 'S').forEach(lig); d.y += 12; d.str('Stagiaires', 24, d.y + 16, { size: z, bold: true, color: C.bord }); d.y += 26; d.line(24, d.y, W - 24, d.y, { color: C.bord, lw: 1.2 }); R.lignes(reg, 'T').forEach(lig); d.lignesY = y; return d;
   }
 
   root.RDoc = { registre: docRegistre, vierge: docVierge, echeancier: docEcheancier, support: docSupport, fiche: docFiche, hero: docHero, tampon, dateTampon, siret, adresse };
