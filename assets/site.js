@@ -37,6 +37,9 @@
     addEventListener('scroll', () => { if (!tic) tic = requestAnimationFrame(calc); }, { passive: true }); addEventListener('resize', calc); calc();
   });
 
+  /* contournement du kit : un double clic ouvrait une fenêtre puis la refermait aussitôt (second clic sur le fond) */
+  document.addEventListener('click', e => { if (e.detail > 1 && e.target.tagName === 'DIALOG') e.stopPropagation(); }, true);
+
   /* contournement du kit : un élément entièrement masqué par clip-path n'est jamais « vu » par IntersectionObserver ; on observe son parent */
   $$('[data-reveal=clip]').forEach(e => { if (calm || !('IntersectionObserver' in window)) { e.classList.add('in'); return; } const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting && e.getBoundingClientRect().top < innerHeight * .85) { e.classList.add('in'); io.disconnect(); } }), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8] }); io.observe(e.parentElement); });
 
