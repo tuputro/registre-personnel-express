@@ -42,3 +42,6 @@
 @media(max-width:620px){html:has(.k-wizard){scroll-padding-bottom:96px}html:has(.k-wizard) .k-toasts{bottom:96px}.k-wizard :is(input,select,textarea,label,button){scroll-margin-bottom:96px}.k-fields,.k-row-in{grid-template-columns:minmax(0,1fr)}.k-field.half{grid-column:1/-1}.k-foot{position:sticky;bottom:0;padding:.8rem 0;background:var(--k-bg);z-index:3}.k-foot .k-btn{flex:1}.k-dialog-in{padding:1.3rem 1.1rem}.k-actions .k-btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.js [data-reveal],.js [data-split] .k-w>span{opacity:1;transform:none;clip-path:none;filter:none}.js [data-draw] *{stroke-dashoffset:0!important}}
 @media print{.k-ribbon,.k-toasts,header,footer{display:none}}
+
+/* une feuille penchée ou une illustration ne crée jamais de barre horizontale */
+main,footer{overflow-x:clip}
