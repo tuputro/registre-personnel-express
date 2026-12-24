@@ -45,3 +45,6 @@
 
 /* une feuille penchée ou une illustration ne crée jamais de barre horizontale */
 main,footer{overflow-x:clip}
+
+/* tableaux empilés sur téléphone (classe posée par kit.js quand le tableau dépasse) */
+table.k-empile,.k-empile tbody,.k-empile tr{display:block;width:auto!important;min-width:0!important}.k-empile thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.k-empile tbody tr{padding:.85rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.k-empile tbody tr>*{display:grid;grid-template-columns:minmax(6.2rem,34%) minmax(0,1fr);gap:.2rem .9rem;width:auto!important;min-width:0!important;padding:.22rem .1rem!important;border:0!important;text-align:left!important;white-space:normal!important;background:none!important}.k-empile tbody tr>*::before{content:attr(data-t);font-weight:400;font-size:.88em;opacity:.85}.k-empile tbody tr>*:first-child{display:block;font-weight:700;font-size:1.05em}.k-empile tbody tr>*:first-child::before{display:none}.k-empile tbody tr>*:empty{display:none}

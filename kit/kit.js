@@ -153,8 +153,12 @@
   };
   /* ponctuation française : jamais de « ? » ou de « : » seul au début d'une ligne */
   K.typo = r => { if (!r) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n = r.nodeType === 3 ? r : w.nextNode(); for (; n; n = w.nextNode()) { if (!/ [?!:;»]|« |e-mail/i.test(n.data)) continue; const p = n.parentElement; if (!p || p.closest('script,style,pre,code,kbd,textarea,svg,[contenteditable],[lang]:not(html):not([lang^="fr"])')) continue; n.data = n.data.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\b(e-)(mails?)\b/gi, '$1\u2060$2'); } };
+  /* tableau trop large pour l'écran : une ligne = un bloc « intitulé, valeur » */
+  K.empile = () => $$('main table').forEach(t => { const th = $$('thead th', t); if (!th.length || t.closest('dialog,[data-large]') || $('[colspan],[rowspan]', t)) return; t.classList.remove('k-empile'); if (innerWidth > 640) return; let p = t.parentElement, w = p.clientWidth; while (p && p !== document.body && !/auto|scroll/.test(getComputedStyle(p).overflowX)) p = p.parentElement; if (p && p !== document.body) w = p.clientWidth; if (t.offsetWidth <= w + 1) return;
+    if (!t.dataset.pret) { t.dataset.pret = 1; t.setAttribute('role', 'table'); $$('tr', t).forEach(r => { r.setAttribute('role', 'row'); [...r.children].forEach((c, i) => { const h = c.closest('thead'); c.setAttribute('role', h ? 'columnheader' : c.tagName === 'TH' ? 'rowheader' : 'cell'); if (h) return; c.dataset.t = th[i] ? th[i].textContent.trim() : ''; if (i && c.childNodes.length > 1) { const v = document.createElement('span'); v.append(...c.childNodes); c.append(v); } }); }); } t.classList.add('k-empile'); });
   const typo0 = () => { K.typo(document.body); new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? K.typo(m.target) : m.addedNodes.forEach(K.typo))).observe(document.body, { childList: true, subtree: true, characterData: true }); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', typo0) : typo0();
+  addEventListener('load', K.empile); let te; addEventListener('resize', () => { clearTimeout(te); te = setTimeout(K.empile, 150); });
   ['pageswap', 'pagereveal'].forEach(n => addEventListener(n, e => { const v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(q => q && q.catch(() => {})); }));
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', K.init) : K.init();
 })();
