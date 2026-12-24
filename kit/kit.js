@@ -152,7 +152,7 @@
     K.motion();
   };
   /* ponctuation française : jamais de « ? » ou de « : » seul au début d'une ligne */
-  K.typo = r => { if (!r) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n = r.nodeType === 3 ? r : w.nextNode(); for (; n; n = w.nextNode()) { if (!/ [?!:;»]|« /.test(n.data)) continue; const p = n.parentElement; if (!p || p.closest('script,style,pre,code,kbd,textarea,svg,[contenteditable],[lang]:not(html):not([lang^="fr"])')) continue; n.data = n.data.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); } };
+  K.typo = r => { if (!r) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n = r.nodeType === 3 ? r : w.nextNode(); for (; n; n = w.nextNode()) { if (!/ [?!:;»]|« |e-mail/i.test(n.data)) continue; const p = n.parentElement; if (!p || p.closest('script,style,pre,code,kbd,textarea,svg,[contenteditable],[lang]:not(html):not([lang^="fr"])')) continue; n.data = n.data.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\b(e-)(mails?)\b/gi, '$1\u2060$2'); } };
   const typo0 = () => { K.typo(document.body); new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? K.typo(m.target) : m.addedNodes.forEach(K.typo))).observe(document.body, { childList: true, subtree: true, characterData: true }); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', typo0) : typo0();
   ['pageswap', 'pagereveal'].forEach(n => addEventListener(n, e => { const v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(q => q && q.catch(() => {})); }));
